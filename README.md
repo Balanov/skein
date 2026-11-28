@@ -109,6 +109,11 @@ CI runs formatting, tests, vet, the Linux race detector, six cross-compile targe
 - [until](https://github.com/Balanov/until) — evidence-gated autonomous product operations.
 
 
+## Related
+
+- [pact](https://github.com/Balanov/pact) — a tiny contract for agent-initiated payments: quote, consent, commit, receipt, chained by digests.
+- [attest](https://github.com/Balanov/attest) — offline verifier for PACT trails: one static Go binary, standard library only.
+
 ## License
 
 MIT © 2026 Balanov. Machine-readable citation: [CITATION.cff](CITATION.cff).
