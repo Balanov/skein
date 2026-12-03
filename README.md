@@ -18,6 +18,18 @@
   </p>
 </div>
 
+**The problem.** Swarm orchestration fails quietly: a late task writes into an epoch that finished long ago, and nobody notices until the result is wrong.
+
+**What you get.**
+
+- Explicit task graphs - the work is a plan, not an emergent mess.
+- An epoch fence: an emergency stop invalidates queued work immediately.
+- Late completions are rejected instead of merged.
+- Bounded concurrency - the fan-out is a number you set.
+- A persistent store, so a restart does not lose the queue.
+- One static binary, no dependencies, MIT.
+
+
 <div align="center">
   <img src="docs/readme/demo.gif" alt="Recorded SKEIN stop proof: 160 of 160 real parent and child trees stopped, 160 of 160 heartbeats frozen, with median 141.663 ms" width="100%">
   <p><sub>Recorded stop proof from <a href="bench/results/windows-amd64-stop.json">windows-amd64-stop.json</a> · 20 runs · <a href="bench/README.md">Reproduce the proof</a>.</sub></p>
