@@ -8,6 +8,7 @@
     <a href="#what-the-stop-does--and-what-it-does-not">Stop boundary</a> ·
     <a href="#measurements">Measurements</a> ·
     <a href="BENCHMARKS.md">Benchmarks</a> ·
+    <a href="https://paritet.dev/skein/">Website</a> ·
     <a href="README_RU.md">Русский</a>
   </p>
   <p>
@@ -15,6 +16,7 @@
     <a href="https://github.com/Balanov/skein/releases/latest"><img src="https://img.shields.io/github/v/release/Balanov/skein" alt="Latest release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
     <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white" alt="Go 1.26+"></a>
+    <a href="https://github.com/Balanov/skein"><img src="https://img.shields.io/github/stars/Balanov/skein?style=social" alt="GitHub stars"></a>
   </p>
 </div>
 
@@ -37,7 +39,7 @@
 
 Skein executes explicit task graphs with bounded concurrency and a persistent **epoch fence**. An emergency stop invalidates queued work and rejects late completions from the old epoch instead of merely labeling a task canceled.
 
-Independent open-source project by [Paritet](https://paritet.dev/). Skein is an execution control plane, not an agent framework or a model runtime. Version 0.2.0 is an early release: exercise the stop proof against your own workloads before relying on it operationally.
+Independent open-source project by [Paritet](https://paritet.dev/). Skein is an execution control plane, not an agent framework or a model runtime. Version 0.2.1 is an early release: exercise the stop proof against your own workloads before relying on it operationally.
 
 [Architecture](docs/ARCHITECTURE.md) · [Security boundary](SECURITY.md) · [Integration](docs/INTEGRATION.md) · [Benchmarks](BENCHMARKS.md) · [Landing source](site/)
 
@@ -62,6 +64,8 @@ go build -trimpath -o bin/skein ./cmd/skein
 ```
 
 The binary is static, needs no daemon, database or runtime dependencies.
+
+**Track it.** [Star the repository](https://github.com/Balanov/skein) if the control plane does its job · [Releases](https://github.com/Balanov/skein/releases) · [Live page](https://paritet.dev/skein/) · [Benchmarks](BENCHMARKS.md)
 
 ## Run
 
