@@ -10,7 +10,7 @@
 
 Skein выполняет явные графы задач с ограниченной параллельностью и постоянным **epoch fence**. Аварийная остановка не просто помечает задачу как отменённую: stop latch сохраняется, очередная работа старого epoch отменяется, отслеживаемые локальные деревья процессов завершаются, а поздний результат не может запустить зависимые задачи.
 
-Skein — execution control plane, а не agent framework, модельный runtime, sandbox или distributed consensus. Версия 0.2.0 ранняя: перед эксплуатационным доверием прогоните stop proof на собственных рабочих нагрузках.
+Skein — execution control plane, а не agent framework, модельный runtime, sandbox или distributed consensus. Версия 0.2.2 ранняя: перед эксплуатационным доверием прогоните stop proof на собственных рабочих нагрузках.
 
 <div align="center">
   <img src="docs/readme/demo.gif" alt="Записанный stop proof SKEIN: 160 из 160 родительско-дочерних деревьев остановлено, heartbeat детей заморожены" width="100%">
@@ -37,6 +37,12 @@ irm https://raw.githubusercontent.com/Balanov/skein/main/install.ps1 | iex
 go build -trimpath -o bin/skein ./cmd/skein
 ```
 
+Или поставьте команду тулчейном Go, закрепив версию релиза:
+
+```sh
+go install github.com/Balanov/skein/cmd/skein@v0.2.2
+```
+
 Бинарник статический и не требует daemon, базы данных или runtime-зависимостей.
 
 ## Запуск
@@ -50,7 +56,7 @@ skein reset --state .skein    # inspect first; epoch is never reused
 
 Один запуск хранит `report.json`, `events.jsonl`, lease и payload-файлы в `.skein/runs/<run-id>/`. Коды выхода: `0` успех, `3` упавшая задача, `4` остановленный запуск, `1` операционная ошибка, `2` ошибка использования.
 
-Манифесты — JSON: argv-массивы без неявного shell, dependency graph, многопроходные блоки, лимиты workers и passes, timeout для каждого pass. Полный контракт и Go API — в [docs/INTEGRATION.md](docs/INTEGRATION.md), работающий пример — в `examples/embed-go/`.
+Манифесты — JSON: argv-массивы без неявного shell, dependency graph, многопроходные блоки, лимиты workers и passes, timeout для каждого pass. Полный контракт и Go API — в [docs/INTEGRATION.md](docs/INTEGRATION.md) (`go get github.com/Balanov/skein@v0.2.2`), работающий пример — в `examples/embed-go/`.
 
 ## Что делает stop
 
