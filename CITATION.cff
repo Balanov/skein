@@ -3,8 +3,8 @@ message: If you use Skein, please cite it as below.
 title: "Skein: Fail-Closed Swarm Orchestration"
 authors:
   - family-names: Balanov
-version: 0.2.0
-date-released: 2026-11-03
+version: 0.2.2
+date-released: 2026-12-21
 url: https://paritet.dev/skein
 repository-code: https://github.com/Balanov/skein
 license: MIT
