@@ -39,7 +39,7 @@
 
 Skein executes explicit task graphs with bounded concurrency and a persistent **epoch fence**. An emergency stop invalidates queued work and rejects late completions from the old epoch instead of merely labeling a task canceled.
 
-Independent open-source project by [Paritet](https://paritet.dev/). Skein is an execution control plane, not an agent framework or a model runtime. Version 0.2.1 is an early release: exercise the stop proof against your own workloads before relying on it operationally.
+Independent open-source project by [Paritet](https://paritet.dev/). Skein is an execution control plane, not an agent framework or a model runtime. Version 0.2.2 is an early release: exercise the stop proof against your own workloads before relying on it operationally.
 
 [Architecture](docs/ARCHITECTURE.md) · [Security boundary](SECURITY.md) · [Integration](docs/INTEGRATION.md) · [Benchmarks](BENCHMARKS.md) · [Landing source](site/)
 
@@ -63,6 +63,12 @@ Both scripts pick the binary for the current OS and architecture (Linux, macOS, 
 go build -trimpath -o bin/skein ./cmd/skein
 ```
 
+Or install the command with the Go toolchain, pinned to this release:
+
+```sh
+go install github.com/Balanov/skein/cmd/skein@v0.2.2
+```
+
 The binary is static, needs no daemon, database or runtime dependencies.
 
 **Track it.** [Star the repository](https://github.com/Balanov/skein) if the control plane does its job · [Releases](https://github.com/Balanov/skein/releases) · [Live page](https://paritet.dev/skein/) · [Benchmarks](BENCHMARKS.md)
@@ -78,7 +84,7 @@ skein reset --state .skein    # inspect first; epoch is never reused
 
 A run stores `report.json`, `events.jsonl`, leases and payload data under `.skein/runs/<run-id>/`. Exit codes: `0` success, `3` a task failed, `4` the run was stopped, `1` operational error, `2` usage error.
 
-Manifests are JSON: argv arrays without an implicit shell, dependency graphs, reusable multi-pass blocks, worker and pass limits, per-pass timeouts. See [docs/INTEGRATION.md](docs/INTEGRATION.md) for the full contract and the Go embedding API (`import skein "github.com/Balanov/skein"`, runnable example in `examples/embed-go/`).
+Manifests are JSON: argv arrays without an implicit shell, dependency graphs, reusable multi-pass blocks, worker and pass limits, per-pass timeouts. See [docs/INTEGRATION.md](docs/INTEGRATION.md) for the full contract and the Go embedding API (`go get github.com/Balanov/skein@v0.2.2`, `import skein "github.com/Balanov/skein"`, runnable example in `examples/embed-go/`).
 
 ## What the stop does — and what it does not
 
